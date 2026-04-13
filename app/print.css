@@ -1,0 +1,147 @@
+/* app/print.css - Estilos para impressão */
+
+@media print {
+  /* ===== CONFIGURAÇÕES GERAIS ===== */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+  }
+
+  /* ===== OCULTAR ELEMENTOS DESNECESSÁRIOS ===== */
+  /* Ocultar navegação lateral */
+  aside,
+  nav,
+  [role="navigation"],
+  .sidebar {
+    display: none !important;
+  }
+
+  /* Ocultar botões de ação */
+  button:not(.print-keep),
+  .export-buttons,
+  .action-buttons {
+    display: none !important;
+  }
+
+  /* Ocultar filtros */
+  .filters,
+  [class*="filter"] {
+    display: none !important;
+  }
+
+  /* ===== LAYOUT PRINCIPAL ===== */
+  main,
+  .dashboard-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+  }
+
+  /* ===== KPIs ===== */
+  .kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .kpi-card {
+    padding: 8px !important;
+    border: 1px solid #e5e7eb !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* ===== GRÁFICOS ===== */
+  /* Grid de gráficos - 2 colunas */
+  [style*="grid-template-columns: repeat(2, 1fr)"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Grid de gráficos - 3 colunas -> 2 colunas na impressão */
+  [style*="grid-template-columns: repeat(3, 1fr)"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    page-break-after: auto !important;
+  }
+
+  .chart-panel {
+    border: 1px solid #e5e7eb !important;
+    padding: 12px !important;
+    page-break-inside: avoid !important;
+    height: auto !important;
+    min-height: 250px !important;
+    max-height: 300px !important;
+  }
+
+  .chart-panel canvas {
+    max-height: 220px !important;
+  }
+
+  /* ===== CONTROLE DE PÁGINAS ===== */
+  /* Forçar KPIs a ficarem na primeira página */
+  .kpi-grid {
+    page-break-after: avoid !important;
+  }
+
+  /* Evitar quebra dentro dos painéis */
+  .chart-panel,
+  .kpi-card {
+    page-break-inside: avoid !important;
+  }
+
+  /* ===== AJUSTES DE CORES ===== */
+  .chart-panel,
+  .kpi-card {
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  /* ===== TIPOGRAFIA ===== */
+  h1, h2, h3 {
+    color: black !important;
+    page-break-after: avoid !important;
+  }
+
+  /* ===== CABEÇALHO DA PÁGINA ===== */
+  @page {
+    size: A4 landscape; /* Paisagem para melhor visualização dos gráficos */
+    margin: 10mm;
+  }
+
+  /* Se preferir retrato (portrait) */
+  /* @page {
+    size: A4 portrait;
+    margin: 15mm;
+  } */
+
+  /* ===== AJUSTE PARA CABER TUDO EM UMA PÁGINA ===== */
+  .print-scale {
+    transform: scale(0.95);
+    transform-origin: top left;
+  }
+}
+
+/* ===== CLASSE AUXILIAR PARA FORÇAR UMA PÁGINA ===== */
+@media print {
+  .print-page-break {
+    page-break-before: always !important;
+  }
+  
+  .print-no-break {
+    page-break-inside: avoid !important;
+  }
+}

@@ -1,0 +1,24 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dashboard-viagens
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      # Se quiser hot-reload do Excel (opcional)
+      - ./data/excel:/app/data/excel:ro
+    networks:
+      - dashboard-network
+
+networks:
+  dashboard-network:
+    driver: bridge
